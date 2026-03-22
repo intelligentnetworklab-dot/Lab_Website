@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research · Intelligent Network Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="network-canvas"></canvas>
+
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="3" fill="#00f5d4"/>
+        <circle cx="6"  cy="8"  r="2" fill="#0077ff"/>
+        <circle cx="26" cy="8"  r="2" fill="#0077ff"/>
+        <circle cx="6"  cy="24" r="2" fill="#0077ff"/>
+        <circle cx="26" cy="24" r="2" fill="#0077ff"/>
+        <line x1="16" y1="16" x2="6"  y2="8"  stroke="#00f5d4" stroke-width="0.8" stroke-opacity="0.6"/>
+        <line x1="16" y1="16" x2="26" y2="8"  stroke="#00f5d4" stroke-width="0.8" stroke-opacity="0.6"/>
+        <line x1="16" y1="16" x2="6"  y2="24" stroke="#00f5d4" stroke-width="0.8" stroke-opacity="0.6"/>
+        <line x1="16" y1="16" x2="26" y2="24" stroke="#00f5d4" stroke-width="0.8" stroke-opacity="0.6"/>
+        <line x1="6"  y1="8"  x2="26" y2="8"  stroke="#0077ff" stroke-width="0.6" stroke-opacity="0.4"/>
+        <line x1="6"  y1="24" x2="26" y2="24" stroke="#0077ff" stroke-width="0.6" stroke-opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="logo-text">INL <span>Intelligent Network Lab</span></div>
+  </a>
+  <ul>
+    <li><a href="research.html">Research</a></li>
+    <li><a href="publications.html">Papers</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Join the Lab</a>
+</nav>
+
+<div class="page-content">
+  <div class="page-hero">
+    <div class="section-label">Research</div>
+    <h1>What We<br><span style="color:var(--node)">Investigate</span></h1>
+    <p>Six interconnected research thrusts spanning distributed systems, ML theory, and network infrastructure.</p>
+  </div>
+
+  <!-- Research Cards -->
+  <section>
+    <div class="research-grid">
+
+      <div class="research-card">
+        <div class="card-num">01 ——</div>
+        <svg class="card-icon" viewBox="0 0 48 48" fill="none">
+          <rect x="4"  y="20" width="8" height="8" stroke="#00f5d4" stroke-width="1.5"/>
+          <rect x="20" y="10" width="8" height="8" stroke="#00f5d4" stroke-width="1.5"/>
+          <rect x="20" y="30" width="8" height="8" stroke="#00f5d4" stroke-width="1.5"/>
+          <rect x="36" y="20" width="8" height="8" stroke="#00f5d4" stroke-width="1.5"/>
+          <line x1="12" y1="24" x2="20" y2="14" stroke="#0077ff" stroke-width="1"/>
+          <line x1="12" y1="24" x2="20" y2="34" stroke="#0077ff" stroke-width="1"/>
+          <line x1="28" y1="14" x2="36" y2="24" stroke="#0077ff" stroke-width="1"/>
+          <line x1="28" y1="34" x2="36" y2="24" stroke="#0077ff" stroke-width="1"/>
+        </svg>
+        <h3>Distributed Training Frameworks</h3>
+        <p>Novel architectures for training multi-billion parameter models across heterogeneous clusters with sub-linear communication overhead.</p>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="research-card">
+        <div class="card-num">02 ——</div>
+        <svg class="card-icon" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="10" stroke="#00f5d4" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <circle cx="24" cy="24" r="3" fill="#00f5d4"/>
+          <circle cx="10" cy="16" r="3" stroke="#0077ff" stroke-width="1.5"/>
+          <circle cx="38" cy="16" r="3" stroke="#0077ff" stroke-width="1.5"/>
+          <circle cx="10" cy="32" r="3" stroke="#0077ff" stroke-width="1.5"/>
+          <circle cx="38" cy="32" r="3" stroke="#0077ff" stroke-width="1.5"/>
+          <line x1="13" y1="16" x2="21" y2="21" stroke="#0077ff" stroke-width="0.8" stroke-opacity="0.6"/>
+          <line x1="35" y1="16" x2="27" y2="21" stroke="#0077ff" stroke-width="0.8" stroke-opacity="0.6"/>
+          <line x1="13" y1="32" x2="21" y2="27" stroke="#0077ff" stroke-width="0.8" stroke-opacity="0.6"/>
+          <line x1="35" y1="32" x2="27" y2="27" stroke="#0077ff" stroke-width="0.8" stroke-opacity="0.6"/>
+        </svg>
+        <h3>Federated Intelligence</h3>
+        <p>Privacy-preserving distributed learning on edge devices. Aggregation protocols that maintain model quality with minimal data exposure.</p>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="research-card">
+        <div class="card-num">03 ——</div>
+        <svg class="card-icon" viewBox="0 0 48 48" fill="none">
+          <path d="M8 36 L24 8 L40 36 Z" stroke="#00f5d4" stroke-width="1.5" fill="none"/>
+          <line x1="8" y1="36" x2="40" y2="36" stroke="#00f5d4" stroke-width="1.5"/>
+          <line x1="16" y1="28" x2="32" y2="28" stroke="#0077ff" stroke-width="1" stroke-opacity="0.5"/>
+          <line x1="20" y1="20" x2="28" y2="20" stroke="#0077ff" stroke-width="1" stroke-opacity="0.5"/>
+          <circle cx="24" cy="8" r="2" fill="#ff2d6b"/>
+        </svg>
+        <h3>Gradient Optimization</h3>
+        <p>Compression, sparsification, and quantization techniques for reducing communication bottlenecks in all-reduce operations.</p>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="research-card">
+        <div class="card-num">04 ——</div>
+        <svg class="card-icon" viewBox="0 0 48 48" fill="none">
+          <rect x="6"  y="6"  width="16" height="16" rx="2" stroke="#00f5d4" stroke-width="1.5"/>
+          <rect x="26" y="6"  width="16" height="16" rx="2" stroke="#0077ff" stroke-width="1.5"/>
+          <rect x="6"  y="26" width="16" height="16" rx="2" stroke="#0077ff" stroke-width="1.5"/>
+          <rect x="26" y="26" width="16" height="16" rx="2" stroke="#00f5d4" stroke-width="1.5"/>
+          <line x1="22" y1="14" x2="26" y2="14" stroke="#ff2d6b" stroke-width="1.5"/>
+          <line x1="14" y1="22" x2="14" y2="26" stroke="#ff2d6b" stroke-width="1.5"/>
+          <line x1="34" y1="22" x2="34" y2="26" stroke="#ff2d6b" stroke-width="1.5"/>
+          <line x1="22" y1="34" x2="26" y2="34" stroke="#ff2d6b" stroke-width="1.5"/>
+        </svg>
+        <h3>Tensor Parallelism</h3>
+        <p>Fine-grained model partitioning strategies for transformer architectures enabling training on constrained memory budgets.</p>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="research-card">
+        <div class="card-num">05 ——</div>
+        <svg class="card-icon" viewBox="0 0 48 48" fill="none">
+          <path d="M8 24 Q16 10 24 24 Q32 38 40 24" stroke="#00f5d4" stroke-width="1.5" fill="none"/>
+          <circle cx="8"  cy="24" r="2.5" fill="#0077ff"/>
+          <circle cx="24" cy="24" r="2.5" fill="#00f5d4"/>
+          <circle cx="40" cy="24" r="2.5" fill="#0077ff"/>
+          <line x1="8"  y1="36" x2="40" y2="36" stroke="#0077ff" stroke-width="0.8" stroke-opacity="0.3"/>
+          <line x1="8"  y1="36" x2="8"  y2="24" stroke="#0077ff" stroke-width="0.8" stroke-opacity="0.3" stroke-dasharray="2 2"/>
+          <line x1="40" y1="36" x2="40" y2="24" stroke="#0077ff" stroke-width="0.8" stroke-opacity="0.3" stroke-dasharray="2 2"/>
+        </svg>
+        <h3>Topology-Aware Scheduling</h3>
+        <p>Network-aware job placement and scheduling algorithms that minimize cross-rack and cross-node data movement.</p>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="research-card">
+        <div class="card-num">06 ——</div>
+        <svg class="card-icon" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="14" stroke="#0077ff" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <circle cx="24" cy="24" r="7"  stroke="#00f5d4" stroke-width="1.5"/>
+          <circle cx="24" cy="24" r="2.5" fill="#ff2d6b"/>
+          <line x1="24" y1="10" x2="24" y2="17" stroke="#00f5d4" stroke-width="1.5"/>
+          <line x1="24" y1="31" x2="24" y2="38" stroke="#00f5d4" stroke-width="1.5"/>
+          <line x1="10" y1="24" x2="17" y2="24" stroke="#00f5d4" stroke-width="1.5"/>
+          <line x1="31" y1="24" x2="38" y2="24" stroke="#00f5d4" stroke-width="1.5"/>
+        </svg>
+        <h3>Fault-Tolerant Training</h3>
+        <p>Checkpoint-free resilience mechanisms and adaptive rollback strategies for training runs spanning thousands of nodes.</p>
+        <div class="card-arrow">→</div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Pipeline / Methodology -->
+  <section style="max-width:900px;margin:0 auto;">
+    <div class="section-label">Methodology</div>
+    <h2>How Distributed Training Works</h2>
+    <p style="color:var(--muted);font-size:0.9rem;line-height:1.8;margin-top:0.8rem;max-width:580px;">
+      Our research pipeline covers the full lifecycle — from network design to inference — with a focus on communication efficiency at every stage.
+    </p>
+    <div class="pipeline-steps">
+
+      <div class="pipeline-step">
+        <div class="step-dot">01</div>
+        <div class="step-content">
+          <h3>Model Partitioning</h3>
+          <p>The model is sharded across devices using tensor, pipeline, or data-parallel strategies. Our auto-partitioner selects the optimal split based on memory constraints and network bandwidth.</p>
+          <span class="step-tag">Tensor / Pipeline / Data Parallelism</span>
+        </div>
+      </div>
+
+      <div class="pipeline-step">
+        <div class="step-dot">02</div>
+        <div class="step-content">
+          <h3>Forward & Backward Pass</h3>
+          <p>Micro-batches are pipelined across stages. Activations are checkpointed selectively to trade compute for memory. Each worker computes local gradients concurrently.</p>
+          <span class="step-tag">Activation Checkpointing · Micro-batching</span>
+        </div>
+      </div>
+
+      <div class="pipeline-step">
+        <div class="step-dot">03</div>
+        <div class="step-content">
+          <h3>Gradient Communication</h3>
+          <p>Gradients are compressed, quantized, and reduced via ring-AllReduce or hierarchical aggregation trees. Our adaptive compression cuts bandwidth by up to 8× with &lt;0.5% accuracy loss.</p>
+          <span class="step-tag">Ring-AllReduce · Gradient Compression</span>
+        </div>
+      </div>
+
+      <div class="pipeline-step">
+        <div class="step-dot">04</div>
+        <div class="step-content">
+          <h3>Optimizer Step</h3>
+          <p>Distributed ZeRO optimizer shards optimizer states across nodes, enabling billion-parameter models on commodity hardware clusters.</p>
+          <span class="step-tag">ZeRO-3 · Mixed Precision · LAMB</span>
+        </div>
+      </div>
+
+      <div class="pipeline-step">
+        <div class="step-dot">05</div>
+        <div class="step-content">
+          <h3>Checkpoint & Recovery</h3>
+          <p>Asynchronous checkpointing with delta compression ensures near-zero overhead fault tolerance. Failed nodes are replaced and training resumes within seconds.</p>
+          <span class="step-tag">Async Checkpoint · Delta Compression</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-left">© 2026 Intelligent Network Lab · All rights reserved</div>
+  <div class="footer-right">
+    <a href="index.html">Home</a><a href="#">GitHub</a><a href="#">arXiv</a>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

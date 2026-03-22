@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact · Intelligent Network Lab</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .opportunity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5px;
+    margin-top: 3rem;
+    background: rgba(0,245,212,0.06);
+  }
+  .opp-card {
+    background: var(--surface);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .opp-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(to right, var(--node), var(--edge));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .opp-card:hover::before { transform: scaleX(1); }
+  .opp-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .opp-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+  .opp-badge {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.12em;
+    color: var(--node);
+    border: 1px solid rgba(0,245,212,0.25);
+    padding: 0.15rem 0.5rem;
+    margin-bottom: 0.8rem;
+  }
+  .map-placeholder {
+    background: var(--surface);
+    border: 1px solid rgba(0,245,212,0.1);
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    margin-top: 1.5rem;
+  }
+  .map-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,245,212,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,212,0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  .map-pin {
+    position: relative; z-index: 1;
+    text-align: center;
+  }
+  .map-pin svg { display: block; margin: 0 auto 0.5rem; }
+  .map-pin span {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem; color: var(--node); letter-spacing: 0.1em;
+  }
+  .social-row { display: flex; gap: 1rem; margin-top: 1.5rem; }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="network-canvas"></canvas>
+
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="3" fill="#00f5d4"/>
+        <circle cx="6"  cy="8"  r="2" fill="#0077ff"/>
+        <circle cx="26" cy="8"  r="2" fill="#0077ff"/>
+        <circle cx="6"  cy="24" r="2" fill="#0077ff"/>
+        <circle cx="26" cy="24" r="2" fill="#0077ff"/>
+        <line x1="16" y1="16" x2="6"  y2="8"  stroke="#00f5d4" stroke-width="0.8" stroke-opacity="0.6"/>
+        <line x1="16" y1="16" x2="26" y2="8"  stroke="#00f5d4" stroke-width="0.8" stroke-opacity="0.6"/>
+        <line x1="16" y1="16" x2="6"  y2="24" stroke="#00f5d4" stroke-width="0.8" stroke-opacity="0.6"/>
+        <line x1="16" y1="16" x2="26" y2="24" stroke="#00f5d4" stroke-width="0.8" stroke-opacity="0.6"/>
+        <line x1="6"  y1="8"  x2="26" y2="8"  stroke="#0077ff" stroke-width="0.6" stroke-opacity="0.4"/>
+        <line x1="6"  y1="24" x2="26" y2="24" stroke="#0077ff" stroke-width="0.6" stroke-opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="logo-text">INL <span>Intelligent Network Lab</span></div>
+  </a>
+  <ul>
+    <li><a href="research.html">Research</a></li>
+    <li><a href="publications.html">Papers</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Join the Lab</a>
+</nav>
+
+<div class="page-content">
+  <div class="page-hero">
+    <div class="section-label">Contact</div>
+    <h1>Join or <span style="color:var(--node)">Collaborate</span></h1>
+    <p>We are always looking for exceptional PhD students, postdocs, and research collaborators in distributed AI systems.</p>
+  </div>
+
+  <section>
+    <div class="section-label">Open Positions</div>
+    <h2>Opportunities</h2>
+    <div class="opportunity-grid">
+      <div class="opp-card">
+        <div class="opp-badge">OPEN</div>
+        <h3>PhD Student</h3>
+        <p>We are recruiting 2 PhD students for Fall 2026 to work on distributed training systems and federated learning. Strong background in systems or ML required.</p>
+      </div>
+      <div class="opp-card">
+        <div class="opp-badge">OPEN</div>
+        <h3>Postdoctoral Researcher</h3>
+        <p>One postdoc position available in fault-tolerant training infrastructure. Candidates with a strong systems background and ML interest encouraged to apply.</p>
+      </div>
+      <div class="opp-card">
+        <div class="opp-badge">OPEN</div>
+        <h3>Research Intern</h3>
+        <p>Summer 2026 internships for exceptional MS/PhD students. Projects span gradient optimization, topology-aware scheduling, and pipeline parallelism.</p>
+      </div>
+      <div class="opp-card">
+        <div class="opp-badge">ONGOING</div>
+        <h3>Industry Collaboration</h3>
+        <p>We partner with industry labs on sponsored research. If your organization works on large-scale ML infrastructure, reach out to discuss collaboration.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-label">Get In Touch</div>
+        <h2>Contact Us</h2>
+        <p style="margin-top:1rem;">Send us an email or stop by during office hours. We read every message and aim to respond within 3 business days.</p>
+        <div class="contact-detail">
+          <span class="icon">◆</span> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3c5552507c4952554a594e4f55484512595849">[email&#160;protected]</a>
+        </div>
+        <div class="contact-detail">
+          <span class="icon">◆</span> Room 4F-210, Systems Building
+        </div>
+        <div class="contact-detail">
+          <span class="icon">◆</span> Office hours: Tue &amp; Thu 2–4 PM
+        </div>
+        <div class="contact-detail">
+          <span class="icon">◆</span> +1 (555) 012-3456
+        </div>
+        <div class="social-row">
+          <a href="#" class="btn-secondary" style="padding:0.6rem 1.2rem;font-size:0.7rem;">GitHub</a>
+          <a href="#" class="btn-secondary" style="padding:0.6rem 1.2rem;font-size:0.7rem;">arXiv</a>
+          <a href="#" class="btn-secondary" style="padding:0.6rem 1.2rem;font-size:0.7rem;">Twitter/X</a>
+        </div>
+
+        <div class="map-placeholder" style="margin-top:2rem;">
+          <div class="map-grid"></div>
+          <div class="map-pin">
+            <svg width="24" height="28" viewBox="0 0 24 28" fill="none">
+              <path d="M12 0C7.58 0 4 3.58 4 8c0 5.25 8 20 8 20s8-14.75 8-20c0-4.42-3.58-8-8-8z" fill="#00f5d4" opacity="0.8"/>
+              <circle cx="12" cy="8" r="3" fill="#050810"/>
+            </svg>
+            <span>Systems Building · Campus</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="section-label">Send a Message</div>
+        <br>
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Interest</label>
+          <input type="text" placeholder="PhD / Postdoc / Collaboration / Other">
+        </div>
+        <div class="form-group">
+          <label>Institution / Affiliation</label>
+          <input type="text" placeholder="Current university or company">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="5" placeholder="Tell us about your background and interests..."></textarea>
+        </div>
+        <button class="btn-primary" style="align-self:flex-start;margin-top:0.5rem;" onclick="handleSubmit(this)">
+          Send Message
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-left">© 2026 Intelligent Network Lab · All rights reserved</div>
+  <div class="footer-right">
+    <a href="index.html">Home</a><a href="#">Privacy</a><a href="#">GitHub</a>
+  </div>
+</footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="main.js"></script>
+<script>
